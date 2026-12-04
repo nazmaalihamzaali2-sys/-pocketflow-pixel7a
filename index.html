@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10170f">
+  <meta name="description" content="A calm, private pocket-money and expense tracker.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>PocketFlow</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true"><span class="brand-glyph">p</span></div>
+      <div class="brand-copy">
+        <div class="eyebrow" id="top-eyebrow">PERSONAL FINANCE</div>
+        <div class="app-title" id="top-title">PocketFlow</div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme"><span id="theme-icon">☼</span></button>
+        <button class="icon-button" id="more-button" aria-label="More options" title="More options">•••</button>
+      </div>
+    </header>
+    <main id="main-content" class="main-content" tabindex="-1"></main>
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-tab="overview" aria-current="page"><span class="nav-icon" data-icon="home"></span><span>Home</span></button>
+      <button class="nav-item" data-tab="daily"><span class="nav-icon" data-icon="calendar"></span><span>Daily</span></button>
+      <button class="nav-item nav-add" data-tab="add"><span class="nav-icon" data-icon="plus"></span><span>Add</span></button>
+      <button class="nav-item" data-tab="history"><span class="nav-icon" data-icon="receipt"></span><span>History</span></button>
+    </nav>
+  </div>
+  <div id="overlay-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+  <script src="app.js" defer></script>
+</body>
+</html>
