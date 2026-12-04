@@ -5,6 +5,7 @@
   let entryValue = '';
   let entryCategory = CATEGORIES[0];
   let gesture = null;
+  let ignoreClickUntil = 0;
 
   function amountText(raw) {
     if (!raw) return '0';
@@ -256,8 +257,8 @@
     const width = gesture.width;
     gesture = null;
     if (Math.abs(dx) > Math.max(52, width * .13) && Math.abs(dx) > Math.abs(dy) * 1.15) {
-      if (startPage === 0 && dx > 0) applyPage(1, true);
-      else if (startPage === 1 && dx < 0) applyPage(0, true);
+      if (startPage === 0 && dx > 0) { ignoreClickUntil = Date.now() + 450; applyPage(1, true); }
+      else if (startPage === 1 && dx < 0) { ignoreClickUntil = Date.now() + 450; applyPage(0, true); }
       else applyPage(startPage, true);
     } else {
       applyPage(startPage, true);
@@ -271,6 +272,13 @@
     applyPage(page, true);
   }
 
+  window.addEventListener('click', function (event) {
+    if (Date.now() < ignoreClickUntil) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      ignoreClickUntil = 0;
+    }
+  }, true);
   window.addEventListener('pointermove', onPointerMove, { passive: true });
   window.addEventListener('pointerup', onPointerUp, { passive: true });
   window.addEventListener('pointercancel', onPointerCancel, { passive: true });
