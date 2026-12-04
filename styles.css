@@ -481,3 +481,177 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important; }
 }
+
+
+/* PocketFlow 2.1 — glass surfaces, fluid motion & menu layout repair */
+:root {
+  --glass-edge: color-mix(in srgb, var(--line) 150%, transparent);
+  --motion-fast: 220ms;
+  --motion-smooth: 420ms;
+}
+
+/* Repair the menu/cycle-list chevrons: unstyled SVGs default to huge black boxes. */
+.menu-action {
+  min-width: 0;
+  min-height: 72px;
+  gap: 12px;
+  padding: 13px 14px;
+  overflow: hidden;
+  border-color: var(--glass-edge);
+  border-radius: 19px;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
+  transition: transform var(--motion-fast) var(--ease-spring),
+              background-color var(--motion-fast) var(--ease),
+              border-color var(--motion-fast) var(--ease),
+              box-shadow var(--motion-fast) var(--ease);
+}
+.menu-action-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 1px solid color-mix(in srgb, var(--line) 115%, transparent);
+}
+.menu-action-icon svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+.menu-action-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.menu-action-title {
+  font-size: 13px;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+.menu-action-sub {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+.menu-action > svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  flex: 0 0 19px;
+  overflow: visible;
+  stroke: var(--muted);
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .78;
+  transition: transform var(--motion-fast) var(--ease-spring), opacity var(--motion-fast) ease;
+}
+
+/* Glass layer: translucent surfaces remain readable in both appearance modes. */
+.topbar {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(27px) saturate(1.35);
+  -webkit-backdrop-filter: blur(27px) saturate(1.35);
+  border-bottom-color: color-mix(in srgb, var(--line) 70%, transparent);
+}
+.bottom-nav {
+  background: color-mix(in srgb, var(--surface-glass) 86%, transparent);
+  backdrop-filter: blur(30px) saturate(1.45);
+  -webkit-backdrop-filter: blur(30px) saturate(1.45);
+  border-color: var(--glass-edge);
+  box-shadow: 0 15px 42px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.11);
+}
+.card, .panel, .stat-card, .commitment-card,
+.settings-welcome, .settings-action, .theme-option,
+.mode-option, .settings-row {
+  background-color: color-mix(in srgb, var(--surface) 82%, transparent);
+  border-color: var(--glass-edge);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255,255,255,.035);
+}
+.commitment-card, .settings-action, .theme-option, .mode-option, .settings-row {
+  transition: transform var(--motion-fast) var(--ease-spring),
+              background-color var(--motion-fast) var(--ease),
+              border-color var(--motion-fast) var(--ease),
+              box-shadow var(--motion-fast) var(--ease);
+}
+.transaction {
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  border-color: var(--glass-edge);
+}
+.settings-welcome {
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 52%),
+    color-mix(in srgb, var(--surface) 82%, transparent);
+}
+.dialog {
+  background: color-mix(in srgb, var(--surface-glass) 88%, transparent);
+  border-color: color-mix(in srgb, var(--line) 175%, transparent);
+  box-shadow: 0 30px 90px rgba(0,0,0,.40), inset 0 1px 0 rgba(255,255,255,.10);
+  backdrop-filter: blur(32px) saturate(1.5);
+  -webkit-backdrop-filter: blur(32px) saturate(1.5);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) transparent;
+  animation: dialog-glide .48s cubic-bezier(.16,1,.3,1) both;
+}
+.overlay {
+  background: rgba(5,7,10,.46);
+  backdrop-filter: blur(15px) saturate(1.2);
+  -webkit-backdrop-filter: blur(15px) saturate(1.2);
+}
+@keyframes dialog-glide {
+  from { opacity: 0; transform: translateY(25px) scale(.965); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes menu-row-enter {
+  from { opacity: 0; transform: translateY(12px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.menu-action { animation: menu-row-enter .46s cubic-bezier(.16,1,.3,1) both; }
+.menu-action:nth-child(2) { animation-delay: 35ms; }
+.menu-action:nth-child(3) { animation-delay: 70ms; }
+.menu-action:nth-child(4) { animation-delay: 105ms; }
+.menu-action:nth-child(5) { animation-delay: 140ms; }
+.main-content { animation-duration: .48s; }
+.nav-item.active .nav-icon { animation: nav-icon-pop .38s var(--ease-spring) both; }
+@keyframes nav-icon-pop {
+  from { transform: translateY(2px) scale(.88); }
+  to { transform: translateY(-1px) scale(1); }
+}
+@media (hover:hover) and (pointer:fine) {
+  .menu-action:hover {
+    transform: translateY(-2px);
+    background: color-mix(in srgb, var(--surface-3) 72%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 32%, var(--line));
+    box-shadow: 0 10px 24px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  .menu-action:hover > svg { transform: translateX(3px); opacity: 1; }
+  .settings-action:hover, .theme-option:hover, .mode-option:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+  }
+}
+.menu-action:active, .settings-action:active, .theme-option:active, .mode-option:active {
+  transform: scale(.985);
+}
+button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 80%, white);
+  outline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .overlay { padding: 12px 10px max(12px, env(safe-area-inset-bottom)); }
+  .dialog { width: 100%; padding: 18px; border-radius: 27px; max-height: min(86dvh, 760px); }
+  .menu-action { min-height: 68px; padding: 12px; }
+  .menu-action-title { font-size: 12px; }
+  .menu-action-sub { font-size: 10px; }
+}
+@supports not ((backdrop-filter: blur(1px))) {
+  .dialog { background: var(--bg-elevated); }
+  .overlay { background: rgba(0,0,0,.62); }
+  .topbar, .bottom-nav { background: var(--surface); }
+}
+:root[data-motion="reduced"] .menu-action,
+:root[data-motion="reduced"] .nav-item.active .nav-icon {
+  animation-delay: 0ms !important;
+}
