@@ -41,6 +41,8 @@
       upload: '<path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/>',
       wallet: '<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18m-5 5h2"/>',
       chevron: '<path d="m9 18 6-6-6-6"/>',
+      check: '<path d="m5 12 4 4L19 6"/>',
+      calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/>',
       motion: '<path d="M3 12h4l3-8 4 16 3-8h4"/>'
     };
     return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (paths[name] || paths.sparkle) + '</svg>';
