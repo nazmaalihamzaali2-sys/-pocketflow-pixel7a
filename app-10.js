@@ -70,7 +70,7 @@
     const recent = stats.list.slice().sort(function (a, b) { return b.spentOn.localeCompare(a.spentOn) || b.id - a.id; }).slice(0, 6);
     return '<section class="reference-secondary">' +
       '<header class="reference-secondary-head"><div><div class="reference-eyebrow">YOUR MONEY, IN FOCUS</div><h1>Daily activity</h1><p>' + escapeHTML(formatDate(TODAY(), { short: true })) + ' · ' + escapeHTML(state.currentCycle.label) + '</p></div>' +
-        '<button class="reference-secondary-gear" type="button" data-open-settings aria-label="Settings">' + quickSvg('gear') + '</button></header>' +
+        '<button class="reference-secondary-gear" type="button" data-go-tab="settings" aria-label="Settings">' + quickSvg('gear') + '</button></header>' +
       '<div class="reference-stat-grid">' +
         '<div><span>Daily budget</span><strong>' + money(stats.daily) + '</strong></div>' +
         '<div><span>Left today</span><strong>' + money(stats.dailyRemaining) + '</strong></div>' +
