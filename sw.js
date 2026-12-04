@@ -1,5 +1,5 @@
-const CACHE = 'pocketflow-shell-v2';
-const SHELL = ['./', './index.html', './styles.css', './manifest.webmanifest', './icons/icon.svg', './app-1.js', './app-2.js', './app-3.js', './app-4.js', './app-5.js', './app-6.js', './app-7.js'];
+const CACHE = 'pocketflow-shell-v3';
+const SHELL = ['./', './index.html', './styles.css', './manifest.webmanifest', './icons/icon.svg', './app-1.js', './app-2.js', './app-3.js', './app-4.js', './app-5.js', './app-6.js', './app-7.js', './app-8.js'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
